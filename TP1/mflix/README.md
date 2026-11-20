@@ -43,3 +43,34 @@ Un script par partie (`partie1.js` à `partie5.js`). Résultats obtenus sur la c
 - **Q13.** `matchedCount` (21 349) ≠ `modifiedCount` (18 044) : 3 305 films n'avaient pas de `poster`, il n'y avait rien à retirer.
 - **Q14.** La base contient deux « Titanic » (1996 et 1997). Avec le seul titre, `updateOne` aurait modifié le premier trouvé, le téléfilm de 1996. J'ajoute donc l'année. Le film de 1997 avait déjà `["James Cameron"]`, d'où `modifiedCount: 0`.
 - `$inc` n'est pas idempotent : relancer le script ajoute encore 100 votes.
+
+## Partie 4 – Requêtes complexes
+
+**Q15 – meilleur film par décennie.** Je trie d'abord par note décroissante, puis je prends le titre avec `$first` dans le `$group`. La requête du sujet (`$max`) donne la note mais pas le film.
+
+| Décennie | Note | Film |
+|---|---|---|
+| 1890 | 5,9 | The Kiss |
+| 1900 | 7,4 | The Great Train Robbery |
+| 1910 | 7,6 | The Perils of Pauline |
+| 1920 | 8,3 | One Week |
+| 1930 | 8,6 | City Lights |
+| 1940 | 8,6 | Casablanca |
+| 1950 | 8,6 | Rear Window |
+| 1960 | 8,8 | Father of a Soldier |
+| 1970 | 9,2 | The Godfather |
+| 1980 | 9,3 | Cosmos |
+| 1990 | 9,4 | The Civil War |
+| 2000 | 9,6 | Band of Brothers |
+| 2010 | 9,4 | A Brave Heart: The Lizzie Velasquez Story |
+
+En cas d'égalité de note, `$first` garde l'un des films à égalité.
+
+| # | Requête | Résultat |
+|---|---|---|
+| 16 | `find({title: /^Star/})` | 51 films (Stars, Star!, Stardust, Star Wars: Episode IV…) |
+| 17 | `$where`, `$expr` + `$size`, `"genres.2": {$exists: true}` | 8 696 films avec les trois écritures |
+| 18 | `find({directors: "Christopher Nolan"})` | 9 films, de Following (1998) à Interstellar (2014) ; meilleure note : The Dark Knight (9,0) |
+
+- **Q16.** Une regex ancrée par `^` peut utiliser un index sur `title`, contrairement à une regex non ancrée.
+- **Q17.** `countDocuments` refuse `$where` (`$where is not allowed in this context`), car il passe par une agrégation : je compte donc le résultat de `find()`. `$where` exécute du JavaScript pour chaque document ; `$expr` + `$size` ou `"genres.2"` (le 3ᵉ élément existe) donnent le même résultat sans JavaScript. Le `$ifNull` évite une erreur sur les films sans `genres`.
