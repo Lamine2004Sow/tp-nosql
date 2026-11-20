@@ -30,3 +30,16 @@ Un script par partie (`partie1.js` à `partie5.js`). Résultats obtenus sur la c
 - `$avg` ignore les valeurs non numériques, donc les films sans note ne faussent pas la moyenne.
 - **Q10.** Certains films ont `imdb.rating: ""`. En tri décroissant, une chaîne passe avant un nombre dans l'ordre BSON : sans filtre, ces films sortent en tête. J'ajoute donc `$match: {"imdb.rating": {$type: "number"}}` avant le tri.
 - Des doublons apparaissent (The Shawshank Redemption deux fois) : ils viennent du jeu de données.
+
+## Partie 3 – Mises à jour
+
+| # | Requête | Résultat |
+|---|---|---|
+| 11 | `updateOne({title: "Jaws"}, {$set: {etat: "culte"}})` | 1 modifié, Jaws a `etat: "culte"` |
+| 12 | `updateOne({title: "Inception"}, {$inc: {"imdb.votes": 100}})` | votes : 1 294 646 → 1 294 746 |
+| 13 | `updateMany({}, {$unset: {poster: ""}})` | 21 349 trouvés, 18 044 modifiés, plus aucun `poster` |
+| 14 | `updateOne({title: "Titanic", year: 1997}, {$set: {directors: ["James Cameron"]}})` | 1 trouvé, 0 modifié |
+
+- **Q13.** `matchedCount` (21 349) ≠ `modifiedCount` (18 044) : 3 305 films n'avaient pas de `poster`, il n'y avait rien à retirer.
+- **Q14.** La base contient deux « Titanic » (1996 et 1997). Avec le seul titre, `updateOne` aurait modifié le premier trouvé, le téléfilm de 1996. J'ajoute donc l'année. Le film de 1997 avait déjà `["James Cameron"]`, d'où `modifiedCount: 0`.
+- `$inc` n'est pas idempotent : relancer le script ajoute encore 100 votes.
