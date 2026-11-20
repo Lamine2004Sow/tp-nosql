@@ -1,0 +1,49 @@
+PING
+DEL etudiant:1:nom compteur session:abc ville:1 ville:2 etudiant:1 taches cours:nosql cours:bdd classement a
+SET etudiant:1:nom "Sow"
+GET etudiant:1:nom
+SET compteur 10
+INCR compteur
+INCRBY compteur 5
+DECR compteur
+EXISTS etudiant:1:nom
+TYPE compteur
+SET session:abc "connecte" EX 60
+TTL session:abc
+PERSIST session:abc
+TTL session:abc
+EXPIRE session:abc 2
+KEYS *
+DEL compteur
+EXISTS compteur
+MSET ville:1 "Paris" ville:2 "Lyon"
+MGET ville:1 ville:2
+HSET etudiant:1 nom "Sow" prenom "Lamine" ville "Paris"
+HGET etudiant:1 prenom
+HGETALL etudiant:1
+HINCRBY etudiant:1 age 1
+HKEYS etudiant:1
+HDEL etudiant:1 ville
+LPUSH taches "lire le cours"
+RPUSH taches "faire le TP" "rendre le TP"
+LRANGE taches 0 -1
+LPOP taches
+LLEN taches
+SADD cours:nosql "redis" "mongodb" "neo4j"
+SADD cours:bdd "mongodb" "postgresql"
+SMEMBERS cours:nosql
+SISMEMBER cours:nosql "redis"
+SINTER cours:nosql cours:bdd
+SUNION cours:nosql cours:bdd
+ZADD classement 15 "alice" 12 "bob" 18 "chloe"
+ZRANGE classement 0 -1 WITHSCORES
+ZREVRANGE classement 0 0 WITHSCORES
+ZINCRBY classement 4 "bob"
+ZRANK classement "bob"
+MULTI
+SET a 1
+INCR a
+EXEC
+DBSIZE
+SAVE
+CONFIG GET dir
