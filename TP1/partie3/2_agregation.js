@@ -1,4 +1,4 @@
-// TP1 - sample_mflix - Partie 2 : agrégation
+// TP1 - Partie 3 (sample_mflix) - Section 2 : agrégation
 db = db.getSiblingDB("sample_mflix");
 const run = (label, pipeline, n = 10) => {
   print(`\n${label}`);

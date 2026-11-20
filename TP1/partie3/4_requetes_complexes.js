@@ -1,4 +1,4 @@
-// TP1 - sample_mflix - Partie 4 : requêtes complexes
+// TP1 - Partie 3 (sample_mflix) - Section 4 : requêtes complexes
 db = db.getSiblingDB("sample_mflix");
 
 // 15. Meilleure note IMDb par décennie, avec le titre du film

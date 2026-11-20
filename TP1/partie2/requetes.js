@@ -1,4 +1,4 @@
-// TP1 - Exercice 1 : base lesfilms
+// TP1 - Partie 2 : base lesfilms
 // Lancer : mongosh lesfilms requetes.js
 db = db.getSiblingDB("lesfilms");
 const show = (label, cursor) => {

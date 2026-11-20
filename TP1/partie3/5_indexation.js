@@ -1,4 +1,4 @@
-// TP1 - sample_mflix - Partie 5 : indexation
+// TP1 - Partie 3 (sample_mflix) - Section 5 : indexation
 db = db.getSiblingDB("sample_mflix");
 const stats = (label) => {
   const e = db.movies.find({ year: 1995 }).explain("executionStats");

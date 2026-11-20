@@ -1,4 +1,6 @@
-# Exercice 1 – base `lesfilms`
+# Partie 2 – Prise en main de MongoDB N°1 (base `lesfilms`)
+
+Sujet : `TP1.pdf`.
 
 Toutes les requêtes sont dans `requetes.js`. Résultats obtenus sur `films.json` (278 films).
 

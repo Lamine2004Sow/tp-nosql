@@ -1,4 +1,4 @@
-// TP1 - sample_mflix - Partie 3 : mises à jour
+// TP1 - Partie 3 (sample_mflix) - Section 3 : mises à jour
 db = db.getSiblingDB("sample_mflix");
 const voir = (filtre, proj) => printjson(db.movies.findOne(filtre, { _id: 0, title: 1, ...proj }));
 

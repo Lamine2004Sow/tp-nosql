@@ -1,8 +1,8 @@
-# TP MongoDB – base `sample_mflix`
+# Partie 3 – Prise en main de MongoDB N°2 (base `sample_mflix`)
 
-Un script par partie (`partie1.js` à `partie5.js`). Résultats obtenus sur la collection `movies` (21 349 films).
+Sujet : `TPMongoDB.pdf`, découpé en 5 sections. Un script par section (`1_filtrer.js` à `5_indexation.js`). Résultats obtenus sur la collection `movies` (21 349 films).
 
-## Partie 1 – Filtrer et projeter
+## Section 1 – Filtrer et projeter
 
 | # | Requête | Résultat |
 |---|---|---|
@@ -16,7 +16,7 @@ Un script par partie (`partie1.js` à `partie5.js`). Résultats obtenus sur la c
 - `$all` exige les deux genres ; `$in` en demanderait un seul des deux.
 - Dans les projections, l'ordre des champs affichés peut varier d'un document à l'autre : il suit l'ordre stocké dans le document.
 
-## Partie 2 – Agrégation
+## Section 2 – Agrégation
 
 | # | Pipeline | Résultat |
 |---|---|---|
@@ -31,7 +31,7 @@ Un script par partie (`partie1.js` à `partie5.js`). Résultats obtenus sur la c
 - **Q10.** Certains films ont `imdb.rating: ""`. En tri décroissant, une chaîne passe avant un nombre dans l'ordre BSON : sans filtre, ces films sortent en tête. J'ajoute donc `$match: {"imdb.rating": {$type: "number"}}` avant le tri.
 - Des doublons apparaissent (The Shawshank Redemption deux fois) : ils viennent du jeu de données.
 
-## Partie 3 – Mises à jour
+## Section 3 – Mises à jour
 
 | # | Requête | Résultat |
 |---|---|---|
@@ -44,7 +44,7 @@ Un script par partie (`partie1.js` à `partie5.js`). Résultats obtenus sur la c
 - **Q14.** La base contient deux « Titanic » (1996 et 1997). Avec le seul titre, `updateOne` aurait modifié le premier trouvé, le téléfilm de 1996. J'ajoute donc l'année. Le film de 1997 avait déjà `["James Cameron"]`, d'où `modifiedCount: 0`.
 - `$inc` n'est pas idempotent : relancer le script ajoute encore 100 votes.
 
-## Partie 4 – Requêtes complexes
+## Section 4 – Requêtes complexes
 
 **Q15 – meilleur film par décennie.** Je trie d'abord par note décroissante, puis je prends le titre avec `$first` dans le `$group`. La requête du sujet (`$max`) donne la note mais pas le film.
 
@@ -75,7 +75,7 @@ En cas d'égalité de note, `$first` garde l'un des films à égalité.
 - **Q16.** Une regex ancrée par `^` peut utiliser un index sur `title`, contrairement à une regex non ancrée.
 - **Q17.** `countDocuments` refuse `$where` (`$where is not allowed in this context`), car il passe par une agrégation : je compte donc le résultat de `find()`. `$where` exécute du JavaScript pour chaque document ; `$expr` + `$size` ou `"genres.2"` (le 3ᵉ élément existe) donnent le même résultat sans JavaScript. Le `$ifNull` évite une erreur sur les films sans `genres`.
 
-## Partie 5 – Indexation
+## Section 5 – Indexation
 
 Requête testée : `db.movies.find({year: 1995}).explain("executionStats")` (372 films).
 

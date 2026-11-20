@@ -1,4 +1,4 @@
-// TP1 - sample_mflix - Partie 1 : filtrer et projeter
+// TP1 - Partie 3 (sample_mflix) - Section 1 : filtrer et projeter
 db = db.getSiblingDB("sample_mflix");
 
 // 1. 5 films sortis depuis 2015
