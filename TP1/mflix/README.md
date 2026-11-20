@@ -74,3 +74,18 @@ En cas d'égalité de note, `$first` garde l'un des films à égalité.
 
 - **Q16.** Une regex ancrée par `^` peut utiliser un index sur `title`, contrairement à une regex non ancrée.
 - **Q17.** `countDocuments` refuse `$where` (`$where is not allowed in this context`), car il passe par une agrégation : je compte donc le résultat de `find()`. `$where` exécute du JavaScript pour chaque document ; `$expr` + `$size` ou `"genres.2"` (le 3ᵉ élément existe) donnent le même résultat sans JavaScript. Le `$ifNull` évite une erreur sur les films sans `genres`.
+
+## Partie 5 – Indexation
+
+Requête testée : `db.movies.find({year: 1995}).explain("executionStats")` (372 films).
+
+| Situation | Étape | Clés examinées | Documents examinés | Temps |
+|---|---|---|---|---|
+| Sans index | `COLLSCAN` | 0 | 21 349 | 12 ms |
+| Index `{year: 1}` | `IXSCAN` | 372 | 372 | 1 ms |
+| Index composé `{year: 1, "imdb.rating": -1}` | `IXSCAN` | 372 | 372 | 1 ms |
+
+- Sans index, MongoDB lit toute la collection (`COLLSCAN`). Avec l'index, il ne lit que les 372 documents qui correspondent.
+- `getIndexes()` montre aussi `_id_` (créé d'office) et un index texte fourni avec `sample_mflix`.
+- L'index composé sert encore pour un filtre sur `year` seul, car `year` est son premier champ (préfixe). Il sert aussi pour `find({year: 1995}).sort({"imdb.rating": -1})` sans tri en mémoire. Un filtre sur `imdb.rating` seul ne pourrait pas l'utiliser.
+- Les temps varient d'une exécution à l'autre ; le nombre de documents examinés est l'indicateur fiable.
