@@ -3,9 +3,3 @@
 **/exemples/
 **/example/
 **/examples/
-
-# Outils locaux
-.claude/
-CLAUDE.md
-.dual-graph/
-CONTEXT.md
