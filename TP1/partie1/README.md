@@ -72,7 +72,7 @@ LRANGE taches 0 -1     -> lire le cours, faire le TP, rendre le TP
 LPOP taches            -> "lire le cours"
 ```
 
-`LPUSH` ajoute à gauche et `RPUSH` ajoute à droite.
+`LPUSH` ajoute à gauche et `RPUSH` ajoute à droite. `GET` ne marche pas sur une liste : il faut utiliser `LRANGE`.
 
 ### Set : un ensemble sans doublon
 
@@ -81,7 +81,13 @@ SADD cours:nosql "redis" "mongodb" "neo4j"
 SADD cours:bdd "mongodb" "postgresql"
 SINTER cours:nosql cours:bdd   -> mongodb
 SUNION cours:nosql cours:bdd   -> redis, mongodb, neo4j, postgresql
+
+SADD users "augustin" "ines" "marc"
+SREM users "marc"               -> 1
+SREM users "marc"               -> 0
 ```
+
+`SREM` supprime un élément. La deuxième fois, il renvoie `0`, car l'élément n'existe plus.
 
 ### Sorted set : un ensemble trié par score
 
@@ -115,10 +121,32 @@ PUBLISH notifications "TP1 rendu"       (terminal 2)  -> 1
 
 Le terminal 1 reçoit le message. Le message n'est pas gardé.
 
+On peut aussi s'abonner à plusieurs canaux :
+
+```
+PSUBSCRIBE mes*                         (terminal 1)
+PUBLISH mescours "nouveau cours"        (terminal 2)  -> 1
+PUBLISH notes "test"                    (terminal 2)  -> 0
+```
+
+Le terminal 1 reçoit seulement les messages des canaux qui commencent par `mes`.
+
+**Plusieurs bases**
+
+Redis a 16 bases par défaut, de 0 à 15. On change de base avec `SELECT` :
+
+```
+SELECT 1    -> OK
+KEYS *      -> vide
+SELECT 0    -> OK
+```
+
 **Sauvegarde sur disque**
 
 - RDB (`SAVE` ou `BGSAVE`) : une copie complète des données.
 - AOF : un journal de toutes les écritures.
+
+Redis n'écrit pas toujours tout de suite sur le disque. En cas de panne, on peut donc perdre les dernières données.
 
 ## 6. Bilan
 
