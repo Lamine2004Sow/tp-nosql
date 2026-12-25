@@ -1,0 +1,12 @@
+{
+  "views": {
+    "par_annee": {
+      "map": "function (doc) { emit(doc.year, doc.title); }",
+      "reduce": "_count"
+    },
+    "par_acteur": {
+      "map": "function (doc) { for (var i = 0; i < doc.actors.length; i++) { var a = doc.actors[i]; emit((a.first_name + ' ' + a.last_name).trim(), doc.title); } }",
+      "reduce": "_count"
+    }
+  }
+}
