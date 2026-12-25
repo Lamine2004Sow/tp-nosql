@@ -41,6 +41,16 @@ mongo2:27018 SECONDARY
 mongo3:27019 SECONDARY
 ```
 
+Commandes utiles pour suivre le groupe :
+
+| Commande | Rôle |
+|---|---|
+| `rs.conf()` | la configuration : membres, priorités, votes |
+| `rs.status()` | l'état actuel : qui est Primary, qui est en panne |
+| `db.hello()` | le rôle du nœud où on est connecté |
+
+On peut aussi lancer `rs.initiate()` seul, puis ajouter les autres nœuds avec `rs.add()`.
+
 ### 2.2 Écrire et lire
 
 ```js
